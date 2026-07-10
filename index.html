@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="weather-card">
+        <div class="search-bar">
+          <input
+            id="cityInput"
+            type="text"
+            placeholder="Search for a city"
+            autocomplete="off"
+          />
+          <button id="searchButton" type="button">Search</button>
+        </div>
+
+        <div id="statusMessage" class="status-message">Loading live weather…</div>
+
+        <div class="hero-panel">
+          <div>
+            <p id="cityName" class="city-name">--</p>
+            <p id="dateText" class="date-text">--</p>
+            <div class="current-temp-row">
+              <span id="temperature" class="temperature">--</span>
+              <span id="weatherIcon" class="weather-icon" aria-hidden="true">☁️</span>
+            </div>
+            <p id="weatherDescription" class="weather-description">--</p>
+          </div>
+          <div class="highlights">
+            <div class="highlight-card">
+              <span>Feels like</span>
+              <strong id="feelsLike">--</strong>
+            </div>
+            <div class="highlight-card">
+              <span>Humidity</span>
+              <strong id="humidity">--</strong>
+            </div>
+            <div class="highlight-card">
+              <span>Wind</span>
+              <strong id="wind">--</strong>
+            </div>
+            <div class="highlight-card">
+              <span>Pressure</span>
+              <strong id="pressure">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <section class="insight-map-grid">
+          <div class="ai-panel">
+            <div class="section-heading">
+              <h2>AI Weather Assistant</h2>
+              <span>Smart guidance</span>
+            </div>
+            <p id="aiInsight" class="ai-insight">
+              Analyzing conditions for a personalized recommendation.
+            </p>
+            <p id="aiAction" class="ai-action">Prepare for changing weather.</p>
+          </div>
+
+          <div class="map-card">
+            <div class="section-heading">
+              <h2>Live Map</h2>
+              <span>Click anywhere to explore</span>
+            </div>
+            <div id="weatherMap" class="map"></div>
+          </div>
+        </section>
+
+        <section class="forecast-section">
+          <div class="section-heading">
+            <h2>7-Day Forecast</h2>
+            <span id="lastUpdated">Updated just now</span>
+          </div>
+          <div id="forecastCards" class="forecast-cards"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
